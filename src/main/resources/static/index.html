@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tela didática para cadastrar, consultar e avaliar propostas fictícias pela API Java.">
+  <title>Motor de Crédito · Propostas e decisões</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header"><div class="header-inner">
+    <a class="brand" href="/" aria-label="Motor de Crédito, início"><span class="brand-mark" aria-hidden="true">M<span>›</span></span><span><span class="brand-name">Motor de Crédito</span><span class="brand-subtitle">Laboratório de desenvolvimento Java</span></span></a>
+    <nav class="header-actions" aria-label="Ferramentas técnicas"><span class="version-pill">v1.0.0</span><a href="/cliente.html">Área do cliente</a><a href="/swagger-ui.html" target="_blank" rel="noopener">Abrir Swagger ↗</a></nav>
+  </div></header>
+  <main class="page-shell">
+    <section class="intro" aria-labelledby="titulo-principal">
+      <p class="eyebrow">// PROJETO FINAL · v1.0.0 · FONTES SIMULADAS E RESILIÊNCIA</p>
+      <h1 id="titulo-principal">Da proposta à decisão,<br>com as fontes à vista.</h1>
+      <p class="intro-copy">Cadastre, avalie pela política escolhida e veja a decisão, os motivos, as tentativas e o tempo de cada fonte simulada.</p>
+      <p class="intro-note"><span aria-hidden="true">●</span> Somente dados sintéticos, cálculo sem juros e idade mínima de 18 anos. <strong>CADASTRADA não significa APROVADA: clique em Avaliar proposta.</strong></p>
+    </section>
+    <section id="operator-gate" class="panel auth-panel" aria-labelledby="titulo-login-analista">
+      <div class="panel-heading"><span class="step-number" aria-hidden="true">🔒</span><div><h2 id="titulo-login-analista">Console restrito a ANALISTA</h2><p class="panel-subtitle">Entre para invocar as operações administrativas da API.</p></div></div>
+      <form id="operator-login-form" class="auth-form" autocomplete="on"><div class="field"><label for="operator-email">E-mail</label><input id="operator-email" name="email" type="email" required autocomplete="username" value="analista@motor.local"></div><div class="field"><label for="operator-password">Senha</label><input id="operator-password" name="senha" type="password" required autocomplete="current-password"></div><div class="form-actions"><button class="button button-primary" type="submit">Entrar como analista →</button></div></form>
+      <p class="demo-hint"><strong>Demo local:</strong> analista@motor.local / Analista123! · conta fictícia, somente demonstração local.</p><p id="operator-auth-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+    </section>
+    <section id="operator-session" class="panel session-bar" hidden aria-live="polite"><div><strong>Console autenticado</strong><span id="operator-session-name"></span></div><button id="operator-logout" class="button button-secondary" type="button">Sair</button></section>
+    <div id="operator-workspace" class="workspace" hidden>
+      <section class="panel form-panel" aria-labelledby="titulo-cadastro">
+        <div class="panel-heading"><span class="step-number">01</span><div><h2 id="titulo-cadastro">Cadastrar proposta</h2><p class="panel-subtitle">POST /propostas · Salva os dados no H2.</p></div></div>
+        <form id="proposta-form" class="form-grid" autocomplete="off">
+          <div class="field full"><label for="nome">Nome fictício</label><input id="nome" name="nome" type="text" required maxlength="100" placeholder="Ex.: Pessoa Sintética" aria-describedby="erro-nome"><span class="field-error" id="erro-nome"></span></div>
+          <div class="field"><label for="cpf">CPF fictício</label><input id="cpf" name="cpf" type="text" required inputmode="numeric" pattern="[0-9]{11}" maxlength="11" placeholder="00000000000" aria-describedby="cpf-help erro-cpf"><span class="field-help" id="cpf-help">11 dígitos. Não informe CPF real.</span><span class="field-error" id="erro-cpf"></span></div>
+          <div class="field"><label for="idade">Idade</label><input id="idade" name="idade" type="number" required min="18" max="100" step="1" placeholder="30" aria-describedby="idade-help erro-idade"><span class="field-help" id="idade-help">Mínimo 18 anos completos: regra de elegibilidade do motor.</span><span class="field-error" id="erro-idade"></span></div>
+          <div class="field"><label for="rendaMensal">Renda mensal (R$)</label><input id="rendaMensal" name="rendaMensal" type="number" required min="0.01" max="999999999999.99" step="0.01" placeholder="1000,00" aria-describedby="erro-rendaMensal"><span class="field-error" id="erro-rendaMensal"></span></div>
+          <div class="field"><label for="valorSolicitado">Valor solicitado (R$)</label><input id="valorSolicitado" name="valorSolicitado" type="number" required min="0.01" max="999999999999.99" step="0.01" placeholder="1050,00" aria-describedby="erro-valorSolicitado"><span class="field-error" id="erro-valorSolicitado"></span></div>
+          <div class="field"><label for="parcelas">Número de parcelas</label><input id="parcelas" name="parcelas" type="number" required min="1" max="120" step="1" placeholder="3" aria-describedby="erro-parcelas"><span class="field-error" id="erro-parcelas"></span></div>
+          <div class="field"><label for="politica">Modalidade e política</label><select id="politica" name="politica" required aria-describedby="politica-help erro-politica"><optgroup label="Referência legal (consignado)"><option value="CONSIGNADO_CLT">Consignado CLT · até 35%</option><option value="CONSIGNADO_SERVIDOR_FEDERAL">Servidor federal · até 35% da parcela comum</option></optgroup><optgroup label="Cenários didáticos"><option value="CONSERVADORA">Didática Conservadora · até 30%</option><option value="FLEXIVEL">Didática Flexível · até 40%</option></optgroup></select><span class="field-help" id="politica-help">A política fica salva no cadastro; Avaliar aplica exatamente essa regra.</span><span class="field-error" id="erro-politica"></span></div>
+          <div class="form-actions full"><button id="cadastrar-button" class="button button-primary" type="submit">Cadastrar proposta <span aria-hidden="true">→</span></button><button id="exemplo-button" class="button button-secondary" type="button">Preencher exemplo</button></div>
+        </form>
+        <div class="example-actions" aria-label="Exemplos para comparar as políticas"><span class="field-help">Mesmo caso de 35% da renda:</span><button id="exemplo-conservadora-button" class="button button-secondary" type="button">Didática 30% · recusa</button><button id="exemplo-flexivel-button" class="button button-secondary" type="button">Didática 40% · aprova</button></div>
+        <p id="cadastro-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+      </section>
+      <aside class="side-stack">
+        <section class="panel query-panel" aria-labelledby="titulo-consulta">
+          <div class="panel-heading"><span class="step-number">02</span><div><h2 id="titulo-consulta">Consultar proposta</h2><p class="panel-subtitle">GET /propostas/{id}</p></div></div>
+          <form id="consulta-form" class="query-form"><label for="consulta-id">Identificador da proposta (UUID)</label><div class="query-input-row"><input id="consulta-id" name="id" type="text" required maxlength="36" placeholder="Cole o UUID retornado no cadastro" aria-describedby="consulta-feedback"><button id="consultar-button" class="button button-secondary" type="submit">Consultar</button></div></form>
+          <p id="consulta-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+        </section>
+        <section class="panel result-panel" aria-labelledby="titulo-resultado">
+          <div class="panel-heading"><span class="step-number">03</span><div><h2 id="titulo-resultado">Proposta e avaliação</h2><p class="panel-subtitle">Resultados reais dos endpoints da API.</p></div></div>
+          <p id="resultado-vazio" class="result-empty">Cadastre ou consulte uma proposta. Depois clique em Avaliar para obter a decisão.</p>
+          <div id="resultado" aria-live="polite" hidden>
+            <div class="result-meta"><span id="http-status" class="badge"></span><span id="proposta-status" class="badge status-cadastrada"></span></div>
+            <div class="uuid-block"><span class="field-help">UUID da proposta</span><code id="proposta-id" class="uuid-value"></code></div>
+            <div class="result-actions"><button id="avaliar-button" class="button button-primary" type="button">Avaliar proposta →</button><button id="copiar-button" class="button button-secondary" type="button">Copiar UUID</button><button id="consultar-ultimo-button" class="button button-secondary" type="button">Consultar este registro</button></div>
+            <p id="avaliacao-feedback" class="feedback" role="status" aria-live="polite" hidden></p>
+            <div id="avaliacao-resultado" class="evaluation-result" hidden>
+              <div class="decision-heading"><h3>Decisão salva</h3><span id="avaliacao-decisao" class="badge"></span></div>
+              <dl id="avaliacao-detalhes" class="details-list"></dl>
+              <h4>Motivos da decisão</h4><ul id="avaliacao-razoes" class="reasons-list"></ul>
+              <div class="uuid-block"><span class="field-help">UUID da avaliação</span><code id="avaliacao-id" class="uuid-value"></code></div>
+              <button id="consultar-avaliacao-button" class="button button-secondary" type="button">Consultar avaliação salva</button>
+            </div>
+            <details id="proposta-dados"><summary>Ver dados cadastrados</summary><dl id="proposta-detalhes" class="details-list"></dl></details>
+            <p id="estado-nota" class="bottom-note"></p>
+          </div>
+          <details id="json-detalhes" hidden><summary>Ver resposta JSON original</summary><pre id="resposta-json" class="raw-response"></pre></details>
+        </section>
+        <section class="panel scope-panel" aria-labelledby="titulo-politicas">
+          <h2 id="titulo-politicas">De onde vem cada limite.</h2>
+          <p class="policy-note">Consignado tem base legal e população delimitada. Os 30% e 40% são cenários didáticos deste projeto, não percentuais oficiais de crédito pessoal.</p>
+          <div class="policy-items"><div class="policy-item"><strong>Consignado CLT · 35%</strong><span>Art. 30, § 1º, da Portaria MTE nº 435/2025: até 35% da remuneração disponível.</span></div><div class="policy-item"><strong>Servidor federal · 35%</strong><span>Lei nº 14.509/2022: margem total de 45%, com 5% + 5% reservados aos cartões consignados.</span></div><div class="policy-item"><strong>Didática Conservadora · 30%</strong><span>Cenário de ensino escolhido em aula; não é regra oficial.</span></div><div class="policy-item"><strong>Didática Flexível · 40%</strong><span>Cenário de ensino escolhido em aula; não é regra oficial.</span></div></div>
+          <p class="field-help">Parcela = valor ÷ parcelas, sem juros. A simulação não consulta vínculo, descontos consignados já existentes nem margem usada em folha. Idade mínima: 18 anos completos.</p>
+        </section>
+        <section class="panel scope-panel" aria-labelledby="titulo-fontes">
+          <h2 id="titulo-fontes">Fontes simuladas e resiliência.</h2>
+          <p class="policy-note">Renda e histórico são simulados no próprio processo. Nenhum birô, folha de pagamento ou serviço externo é consultado.</p>
+          <div class="policy-items"><div class="policy-item"><strong>Consulta em paralelo</strong><span>As duas fontes rodam ao mesmo tempo; o tempo total fica próximo da mais lenta, não da soma.</span></div><div class="policy-item"><strong>Timeout e retry</strong><span>700 ms por chamada e duas tentativas, com espera curta entre elas.</span></div><div class="policy-item"><strong>Circuit breaker por fonte</strong><span>Após duas falhas a fonte abre o circuito por 10 s, sem derrubar a outra.</span></div><div class="policy-item"><strong>Falha não grava nada</strong><span>Se uma fonte não se recupera, a resposta é 503 e a proposta continua CADASTRADA.</span></div><div class="policy-item"><strong>Idempotency-Key</strong><span>Repetir a mesma chave devolve o mesmo snapshot; a mesma chave em outra proposta responde 409.</span></div></div>
+          <p class="field-help">O histórico sintético conta ocorrências negativas configuradas no projeto. Não é score de mercado nem regra universal de crédito.</p>
+        </section>
+      </aside>
+    </div>
+    <noscript><p class="feedback" data-tone="error">Ative os recursos do navegador para cadastrar, consultar e avaliar. Você também pode usar o Swagger.</p></noscript>
+  </main>
+  <footer class="site-footer"><span>Java 21 · Spring Boot · H2 em memória</span><span>Propostas e avaliações se perdem ao reiniciar a aplicação.</span></footer>
+</body>
+</html>

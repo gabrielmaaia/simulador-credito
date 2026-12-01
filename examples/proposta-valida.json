@@ -1,0 +1,9 @@
+{
+  "nome": "Pessoa Sintética da Semana 1",
+  "cpf": "00000000000",
+  "idade": 30,
+  "rendaMensal": 5000.0,
+  "valorSolicitado": 12000.0,
+  "parcelas": 12,
+  "politica": "CONSERVADORA"
+}
