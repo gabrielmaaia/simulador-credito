@@ -1,0 +1,96 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-11-23T12:01:54.705Z  INFO 26338 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : Starting MotorCreditoApplication v1.0.0 using Java 21.0.13.0.3 with PID 26338 (/home/ubuntu/motor-credito-projeto-final/target/motor-credito-final-1.0.0.jar started by ubuntu in /home/ubuntu/motor-credito-projeto-final)
+2026-11-23T12:01:54.708Z  INFO 26338 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : No active profile set, falling back to 1 default profile: "local"
+2026-11-23T12:01:56.300Z  INFO 26338 --- [motor-credito-final] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-23T12:01:56.376Z  INFO 26338 --- [motor-credito-final] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 62 ms. Found 3 JPA repository interfaces.
+2026-11-23T12:01:57.125Z  INFO 26338 --- [motor-credito-final] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8085 (http)
+2026-11-23T12:01:57.144Z  INFO 26338 --- [motor-credito-final] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-23T12:01:57.144Z  INFO 26338 --- [motor-credito-final] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-11-23T12:01:57.182Z  INFO 26338 --- [motor-credito-final] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-23T12:01:57.184Z  INFO 26338 --- [motor-credito-final] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2420 ms
+2026-11-23T12:01:57.521Z  INFO 26338 --- [motor-credito-final] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-23T12:01:57.586Z  INFO 26338 --- [motor-credito-final] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-11-23T12:01:57.627Z  INFO 26338 --- [motor-credito-final] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-23T12:01:57.996Z  INFO 26338 --- [motor-credito-final] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-23T12:01:58.031Z  INFO 26338 --- [motor-credito-final] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-23T12:01:58.273Z  INFO 26338 --- [motor-credito-final] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:credito_evolucao user=SA
+2026-11-23T12:01:58.276Z  INFO 26338 --- [motor-credito-final] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-23T12:01:58.354Z  INFO 26338 --- [motor-credito-final] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-23T12:01:59.478Z  INFO 26338 --- [motor-credito-final] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-23T12:01:59.544Z  INFO 26338 --- [motor-credito-final] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-23T12:02:00.380Z  INFO 26338 --- [motor-credito-final] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-23T12:02:00.692Z  INFO 26338 --- [motor-credito-final] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-23T12:02:01.444Z  INFO 26338 --- [motor-credito-final] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8085 (http) with context path '/'
+2026-11-23T12:02:01.469Z  INFO 26338 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : Started MotorCreditoApplication in 7.321 seconds (process running for 7.894)
+2026-11-23T12:02:01.709Z  INFO 26338 --- [motor-credito-final] [nio-8085-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-23T12:02:01.709Z  INFO 26338 --- [motor-credito-final] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-23T12:02:01.711Z  INFO 26338 --- [motor-credito-final] [nio-8085-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.5.7)
+
+2026-11-23T12:02:04.126Z  INFO 26453 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : Starting MotorCreditoApplication v1.0.0 using Java 21.0.13.0.3 with PID 26453 (/home/ubuntu/motor-credito-projeto-final/target/motor-credito-final-1.0.0.jar started by ubuntu in /home/ubuntu/motor-credito-projeto-final)
+2026-11-23T12:02:04.129Z  INFO 26453 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : No active profile set, falling back to 1 default profile: "local"
+2026-11-23T12:02:05.646Z  INFO 26453 --- [motor-credito-final] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-23T12:02:05.719Z  INFO 26453 --- [motor-credito-final] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 61 ms. Found 3 JPA repository interfaces.
+2026-11-23T12:02:06.446Z  INFO 26453 --- [motor-credito-final] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8086 (http)
+2026-11-23T12:02:06.463Z  INFO 26453 --- [motor-credito-final] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-11-23T12:02:06.463Z  INFO 26453 --- [motor-credito-final] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.48]
+2026-11-23T12:02:06.498Z  INFO 26453 --- [motor-credito-final] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-11-23T12:02:06.499Z  INFO 26453 --- [motor-credito-final] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2316 ms
+2026-11-23T12:02:06.843Z  INFO 26453 --- [motor-credito-final] [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-11-23T12:02:06.913Z  INFO 26453 --- [motor-credito-final] [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.33.Final
+2026-11-23T12:02:06.953Z  INFO 26453 --- [motor-credito-final] [           main] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+2026-11-23T12:02:07.318Z  INFO 26453 --- [motor-credito-final] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-23T12:02:07.361Z  INFO 26453 --- [motor-credito-final] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-23T12:02:07.627Z  INFO 26453 --- [motor-credito-final] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:credito_evolucao user=SA
+2026-11-23T12:02:07.630Z  INFO 26453 --- [motor-credito-final] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-23T12:02:07.704Z  INFO 26453 --- [motor-credito-final] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+	Database driver: undefined/unknown
+	Database version: 2.3.232
+	Autocommit mode: undefined/unknown
+	Isolation level: undefined/unknown
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-23T12:02:08.849Z  INFO 26453 --- [motor-credito-final] [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-23T12:02:08.914Z  INFO 26453 --- [motor-credito-final] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-23T12:02:09.752Z  INFO 26453 --- [motor-credito-final] [           main] o.s.b.a.w.s.WelcomePageHandlerMapping    : Adding welcome page: class path resource [static/index.html]
+2026-11-23T12:02:10.053Z  INFO 26453 --- [motor-credito-final] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-11-23T12:02:10.772Z  INFO 26453 --- [motor-credito-final] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8086 (http) with context path '/'
+2026-11-23T12:02:10.806Z  INFO 26453 --- [motor-credito-final] [           main] c.f.credito.MotorCreditoApplication      : Started MotorCreditoApplication in 7.255 seconds (process running for 7.859)
+2026-11-23T12:02:11.071Z  INFO 26453 --- [motor-credito-final] [nio-8086-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-11-23T12:02:11.071Z  INFO 26453 --- [motor-credito-final] [nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-11-23T12:02:11.073Z  INFO 26453 --- [motor-credito-final] [nio-8086-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-11-23T12:02:12.163Z  INFO 26338 --- [motor-credito-final] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-23T12:02:12.174Z  INFO 26338 --- [motor-credito-final] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-11-23T12:02:12.182Z  INFO 26338 --- [motor-credito-final] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-23T12:02:12.189Z  INFO 26338 --- [motor-credito-final] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-23T12:02:12.192Z  INFO 26338 --- [motor-credito-final] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+2026-11-23T12:02:12.237Z  INFO 26453 --- [motor-credito-final] [ionShutdownHook] o.s.b.w.e.tomcat.GracefulShutdown        : Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-23T12:02:12.243Z  INFO 26453 --- [motor-credito-final] [tomcat-shutdown] o.s.b.w.e.tomcat.GracefulShutdown        : Graceful shutdown complete
+2026-11-23T12:02:12.252Z  INFO 26453 --- [motor-credito-final] [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-23T12:02:12.258Z  INFO 26453 --- [motor-credito-final] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-11-23T12:02:12.261Z  INFO 26453 --- [motor-credito-final] [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.

@@ -1,0 +1,31 @@
+== Motor de Credito v1.0.0 - resiliencia das fontes ==
+JAR: target/motor-credito-final-1.0.0.jar
+Executado em: 2026-11-23T12:01:53+00:00
+
+-- A. Retry recupera a fonte de renda (falha inicial 1, duas tentativas) --
+{
+  "decisao": "APROVADA",
+  "fontes": {
+    "fonteRenda": "RENDA_SIMULADA",
+    "rendaConsiderada": 4000.0,
+    "tentativasRenda": 2,
+    "tempoRendaMs": 71,
+    "rendaRecuperadaAposRetry": true,
+    "fonteHistorico": "HISTORICO_SIMULADO",
+    "ocorrenciasNegativasHistorico": 0,
+    "tentativasHistorico": 1,
+    "tempoHistoricoMs": 35,
+    "historicoRecuperadoAposRetry": false,
+    "tempoParaleloMs": 74
+  },
+  "tempoProcessamentoMs": 82
+}
+Confirmado: renda exigiu 2 tentativas; historico respondeu na primeira; consulta paralela.
+
+-- B. Fonte indisponivel: 503 sem avaliacao gravada e proposta intacta --
+{"timestamp":"2026-11-23T12:02:12.056831056Z","status":503,"codigo":"FONTE_INDISPONIVEL","mensagem":"A fonte RENDA_SIMULADA está indisponível após 1 tentativa(s).","caminho":"/propostas/12f1cc69-8bf6-4317-9a72-3cd3c6b5663d/avaliacoes","detalhes":["fonte=RENDA_SIMULADA; tentativas=1; circuito=ABERTO"]}
+HTTP 503
+{"id":"12f1cc69-8bf6-4317-9a72-3cd3c6b5663d","nome":"Pessoa Sintetica","cpf":"00000000000","idade":30,"rendaMensal":3000.00,"valorSolicitado":500.00,"parcelas":5,"politica":"CONSERVADORA","status":"CADASTRADA","criadaEm":"2026-11-23T12:02:11.922299Z","ultimaAvaliacao":null}
+Confirmado: nenhuma avaliacao persistida e a proposta continua CADASTRADA.
+
+== Fim da validacao de resiliencia ==

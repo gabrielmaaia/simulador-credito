@@ -1,0 +1,57 @@
+== Motor de Credito v0.4.0 - validacao HTTP ==
+Base: http://localhost:8080
+Executado em: 2026-11-23T11:00:51+00:00
+
+-- 1. Registro publico de cliente --
+{"id":"0091d975-0b59-4f98-89a0-708d32cf801c","nome":"Cliente Demonstracao","email":"cliente.demo.1795431651@example.test","papel":"CLIENTE"}
+HTTP 201
+
+-- 2. Login do cliente (JWT) --
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJ...",
+  "tokenType": "Bearer",
+  "expiresIn": 7200,
+  "papel": "CLIENTE",
+  "nome": "Cliente Demonstracao"
+}
+
+-- 3. Cliente cria proposta (vinculada ao JWT) --
+{"id":"81253cdf-55e3-4d8a-9ad3-06f117302d21","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSERVADORA","status":"CADASTRADA","criadaEm":"2026-11-23T11:00:51.587470Z","ultimaAvaliacao":null}
+HTTP 201
+Proposta: 81253cdf-55e3-4d8a-9ad3-06f117302d21
+
+-- 4. Sem token a area do cliente responde 401 --
+HTTP 401
+
+-- 5. Login do analista de demonstracao --
+Token de analista obtido: eyJhbGciOiJIUzI1NiJ9.eyJ...
+
+-- 6. Cliente nao acessa o console operacional (403) --
+HTTP 403
+
+-- 7. Analista avalia a proposta --
+{"id":"43e6e273-14f3-4da1-83eb-6d675bcd9c0f","propostaId":"81253cdf-55e3-4d8a-9ad3-06f117302d21","politica":"CONSERVADORA","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.20000000,"limiteComprometimento":0.30,"razoes":["Aprovada: o valor solicitado respeita o limite de comprometimento de 30% da renda mensal.","Parcela estimada de 1000.00 em 12 parcelas, considerando juros zero para fins didáticos."],"avaliadaEm":"2026-11-23T11:00:51.835402Z","tempoProcessamentoMs":1}
+HTTP 201
+
+-- 8. Cliente consulta a propria proposta aprovada --
+{"id":"81253cdf-55e3-4d8a-9ad3-06f117302d21","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSERVADORA","status":"APROVADA","criadaEm":"2026-11-23T11:00:51.587470Z","ultimaAvaliacao":{"id":"43e6e273-14f3-4da1-83eb-6d675bcd9c0f","propostaId":"81253cdf-55e3-4d8a-9ad3-06f117302d21","politica":"CONSERVADORA","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.20000000,"limiteComprometimento":0.30000000,"razoes":["Aprovada: o valor solicitado respeita o limite de comprometimento de 30% da renda mensal.","Parcela estimada de 1000.00 em 12 parcelas, considerando juros zero para fins didáticos."],"avaliadaEm":"2026-11-23T11:00:51.835402Z","tempoProcessamentoMs":1}}
+
+-- 9. Cliente aceita a proposta aprovada --
+{"id":"81253cdf-55e3-4d8a-9ad3-06f117302d21","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSERVADORA","status":"ACEITA","criadaEm":"2026-11-23T11:00:51.587470Z","ultimaAvaliacao":{"id":"43e6e273-14f3-4da1-83eb-6d675bcd9c0f","propostaId":"81253cdf-55e3-4d8a-9ad3-06f117302d21","politica":"CONSERVADORA","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.20000000,"limiteComprometimento":0.30000000,"razoes":["Aprovada: o valor solicitado respeita o limite de comprometimento de 30% da renda mensal.","Parcela estimada de 1000.00 em 12 parcelas, considerando juros zero para fins didáticos."],"avaliadaEm":"2026-11-23T11:00:51.835402Z","tempoProcessamentoMs":1}}
+HTTP 200
+
+-- 10. Proposta aceita nao pode ser reavaliada (409) --
+{"timestamp":"2026-11-23T11:00:51.977059740Z","status":409,"codigo":"PROPOSTA_JA_ACEITA","mensagem":"A proposta 81253cdf-55e3-4d8a-9ad3-06f117302d21 já foi aceita e não pode ser reavaliada.","caminho":"/propostas/81253cdf-55e3-4d8a-9ad3-06f117302d21/avaliacoes","detalhes":[]}
+HTTP 409
+
+-- 11. Caso de recusa: parcela de 40% da renda --
+{"id":"f16e4604-6640-437d-8522-1375575f40bb","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":400.00,"parcelas":1,"politica":"CONSERVADORA","status":"RECUSADA","criadaEm":"2026-11-23T11:00:52.002537Z","ultimaAvaliacao":{"id":"d7dd5422-4b93-4ecc-80d9-134ba2e494a4","propostaId":"f16e4604-6640-437d-8522-1375575f40bb","politica":"CONSERVADORA","decisao":"RECUSADA","parcelaEstimada":400.00,"comprometimentoRenda":0.40000000,"limiteComprometimento":0.30000000,"razoes":["Recusada: o valor solicitado ultrapassa o limite de comprometimento de 30% da renda mensal.","Parcela estimada de 400.00 em 1 parcela, considerando juros zero para fins didáticos."],"avaliadaEm":"2026-11-23T11:00:52.049100Z","tempoProcessamentoMs":0}}
+
+-- 12. Recusada nao aceita: 409 com motivo --
+{"timestamp":"2026-11-23T11:00:52.096654234Z","status":409,"codigo":"PROPOSTA_NAO_APROVADA","mensagem":"A proposta ainda não está aprovada para aceite.","caminho":"/cliente/propostas/f16e4604-6640-437d-8522-1375575f40bb/aceite","detalhes":["A proposta ainda não está aprovada para aceite."]}
+HTTP 409
+
+-- 13. Isolamento: segunda conta nao ve a proposta da primeira (404) --
+GET proposta alheia: HTTP 404
+[]
+== Fim da validacao ==

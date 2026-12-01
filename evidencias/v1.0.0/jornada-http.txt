@@ -1,0 +1,75 @@
+== Motor de Credito v1.0.0 - validacao HTTP ==
+Base: http://localhost:8080
+Executado em: 2026-11-23T12:01:52+00:00
+
+-- 1. Registro publico de cliente --
+{"id":"a5ec0a67-e6af-42bd-854f-8f876ff52a99","nome":"Cliente Demonstracao","email":"cliente.demo.1795435312@example.test","papel":"CLIENTE"}
+HTTP 201
+
+-- 2. Login do cliente (JWT) --
+{
+  "accessToken": "eyJhbGciOiJIUzI1NiJ9.eyJ...",
+  "tokenType": "Bearer",
+  "expiresIn": 7200,
+  "papel": "CLIENTE",
+  "nome": "Cliente Demonstracao"
+}
+
+-- 3. Cliente cria proposta (modalidade obrigatoria) --
+{"id":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSIGNADO_CLT","status":"CADASTRADA","criadaEm":"2026-11-23T12:01:52.508404Z","ultimaAvaliacao":null}
+HTTP 201
+Proposta: 86e33d00-dde6-4024-8abb-f7f6fb7d6ae2
+
+-- 4. Sem token a area do cliente responde 401 --
+HTTP 401
+
+-- 5. Login do analista de demonstracao --
+Token de analista obtido: eyJhbGciOiJIUzI1NiJ9.eyJ...
+
+-- 6. Cliente nao acessa o console operacional (403) --
+HTTP 403
+
+-- 7. Analista avalia com Idempotency-Key --
+{"id":"a92a330c-c86d-4fd6-97ce-7d5debee59b5","propostaId":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","politica":"CONSIGNADO_CLT","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.25000000,"limiteComprometimento":0.35,"razoes":["Aprovada: o valor solicitado respeita o limite de 35% da remuneração disponível informada.","Parcela estimada de 1000.00 em 12 parcelas, calculada como valor dividido pelo número de parcelas, sem juros.","Fonte: art. 30, § 1º, da Portaria MTE nº 435/2025, que limita as parcelas de crédito consignado a 35% da remuneração disponível no âmbito da CLT.","Ressalva: simulação ilustrativa; não consulta vínculo empregatício, descontos consignados já existentes, margem efetivamente usada nem custo do crédito.","Fonte de renda RENDA_SIMULADA: valor declarado no cadastro, repetido por uma fonte local simulada; nenhuma consulta externa; renda considerada R$ 4000.00. Tentativas: 1; tempo: 25 ms.","Fonte de histórico HISTORICO_SIMULADO: nenhuma ocorrência negativa no cenário sintético; não houve consulta a birô ou cadastro real. Tentativas: 1; tempo: 35 ms.","Renda e histórico consultados em paralelo; tempo total das fontes: 35 ms."],"avaliadaEm":"2026-11-23T12:01:52.775308Z","tempoProcessamentoMs":36,"chaveIdempotencia":"0d966f83-0895-4288-b44a-94126fd0a435","fontes":{"fonteRenda":"RENDA_SIMULADA","rendaConsiderada":4000.00,"tentativasRenda":1,"tempoRendaMs":25,"rendaRecuperadaAposRetry":false,"fonteHistorico":"HISTORICO_SIMULADO","ocorrenciasNegativasHistorico":0,"tentativasHistorico":1,"tempoHistoricoMs":35,"historicoRecuperadoAposRetry":false,"tempoParaleloMs":35}}
+HTTP 201
+Chave: 0d966f83-0895-4288-b44a-94126fd0a435
+Avaliacao: a92a330c-c86d-4fd6-97ce-7d5debee59b5
+
+-- 8. Replay da mesma chave devolve o mesmo snapshot (201, mesmo id) --
+HTTP 201 · id a92a330c-c86d-4fd6-97ce-7d5debee59b5
+Mesmo id confirmado: nenhuma avaliacao nova foi criada.
+
+-- 9. Mesma chave em outra proposta responde 409 --
+{"timestamp":"2026-11-23T12:01:52.941182475Z","status":409,"codigo":"CHAVE_IDEMPOTENCIA_CONFLITANTE","mensagem":"A chave Idempotency-Key já foi usada em outra proposta: 0d966f83-0895-4288-b44a-94126fd0a435","caminho":"/propostas/61678c1d-8955-4cee-9e01-5d89f7c000b9/avaliacoes","detalhes":[]}
+HTTP 409
+
+-- 10. Sem Idempotency-Key a avaliacao e recusada (400) --
+{"timestamp":"2026-11-23T12:01:52.956609841Z","status":400,"codigo":"CHAVE_IDEMPOTENCIA_OBRIGATORIA","mensagem":"O cabeçalho Idempotency-Key é obrigatório para avaliar.","caminho":"/propostas/61678c1d-8955-4cee-9e01-5d89f7c000b9/avaliacoes","detalhes":[]}
+HTTP 400
+
+-- 11. Cliente consulta a propria proposta aprovada --
+{"id":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSIGNADO_CLT","status":"APROVADA","criadaEm":"2026-11-23T12:01:52.508404Z","ultimaAvaliacao":{"id":"a92a330c-c86d-4fd6-97ce-7d5debee59b5","propostaId":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","politica":"CONSIGNADO_CLT","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.25000000,"limiteComprometimento":0.35000000,"razoes":["Aprovada: o valor solicitado respeita o limite de 35% da remuneração disponível informada.","Parcela estimada de 1000.00 em 12 parcelas, calculada como valor dividido pelo número de parcelas, sem juros.","Fonte: art. 30, § 1º, da Portaria MTE nº 435/2025, que limita as parcelas de crédito consignado a 35% da remuneração disponível no âmbito da CLT.","Ressalva: simulação ilustrativa; não consulta vínculo empregatício, descontos consignados já existentes, margem efetivamente usada nem custo do crédito.","Fonte de renda RENDA_SIMULADA: valor declarado no cadastro, repetido por uma fonte local simulada; nenhuma consulta externa; renda considerada R$ 4000.00. Tentativas: 1; tempo: 25 ms.","Fonte de histórico HISTORICO_SIMULADO: nenhuma ocorrência negativa no cenário sintético; não houve consulta a birô ou cadastro real. Tentativas: 1; tempo: 35 ms.","Renda e histórico consultados em paralelo; tempo total das fontes: 35 ms."],"avaliadaEm":"2026-11-23T12:01:52.775308Z","tempoProcessamentoMs":36,"chaveIdempotencia":"0d966f83-0895-4288-b44a-94126fd0a435","fontes":{"fonteRenda":"RENDA_SIMULADA","rendaConsiderada":4000.00,"tentativasRenda":1,"tempoRendaMs":25,"rendaRecuperadaAposRetry":false,"fonteHistorico":"HISTORICO_SIMULADO","ocorrenciasNegativasHistorico":0,"tentativasHistorico":1,"tempoHistoricoMs":35,"historicoRecuperadoAposRetry":false,"tempoParaleloMs":35}}}
+-- 12. Cliente aceita a proposta aprovada --
+{"id":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":12000.00,"parcelas":12,"politica":"CONSIGNADO_CLT","status":"ACEITA","criadaEm":"2026-11-23T12:01:52.508404Z","ultimaAvaliacao":{"id":"a92a330c-c86d-4fd6-97ce-7d5debee59b5","propostaId":"86e33d00-dde6-4024-8abb-f7f6fb7d6ae2","politica":"CONSIGNADO_CLT","decisao":"APROVADA","parcelaEstimada":1000.00,"comprometimentoRenda":0.25000000,"limiteComprometimento":0.35000000,"razoes":["Aprovada: o valor solicitado respeita o limite de 35% da remuneração disponível informada.","Parcela estimada de 1000.00 em 12 parcelas, calculada como valor dividido pelo número de parcelas, sem juros.","Fonte: art. 30, § 1º, da Portaria MTE nº 435/2025, que limita as parcelas de crédito consignado a 35% da remuneração disponível no âmbito da CLT.","Ressalva: simulação ilustrativa; não consulta vínculo empregatício, descontos consignados já existentes, margem efetivamente usada nem custo do crédito.","Fonte de renda RENDA_SIMULADA: valor declarado no cadastro, repetido por uma fonte local simulada; nenhuma consulta externa; renda considerada R$ 4000.00. Tentativas: 1; tempo: 25 ms.","Fonte de histórico HISTORICO_SIMULADO: nenhuma ocorrência negativa no cenário sintético; não houve consulta a birô ou cadastro real. Tentativas: 1; tempo: 35 ms.","Renda e histórico consultados em paralelo; tempo total das fontes: 35 ms."],"avaliadaEm":"2026-11-23T12:01:52.775308Z","tempoProcessamentoMs":36,"chaveIdempotencia":"0d966f83-0895-4288-b44a-94126fd0a435","fontes":{"fonteRenda":"RENDA_SIMULADA","rendaConsiderada":4000.00,"tentativasRenda":1,"tempoRendaMs":25,"rendaRecuperadaAposRetry":false,"fonteHistorico":"HISTORICO_SIMULADO","ocorrenciasNegativasHistorico":0,"tentativasHistorico":1,"tempoHistoricoMs":35,"historicoRecuperadoAposRetry":false,"tempoParaleloMs":35}}}
+HTTP 200
+
+-- 13. Proposta aceita nao pode ser reavaliada (409) --
+{"timestamp":"2026-11-23T12:01:53.052754186Z","status":409,"codigo":"PROPOSTA_JA_ACEITA","mensagem":"A proposta 86e33d00-dde6-4024-8abb-f7f6fb7d6ae2 já foi aceita e não pode ser reavaliada.","caminho":"/propostas/86e33d00-dde6-4024-8abb-f7f6fb7d6ae2/avaliacoes","detalhes":[]}
+HTTP 409
+
+-- 14. Caso de recusa: parcela de 40% da renda na politica didatica de 30% --
+{"id":"0b538fe2-66f8-4403-9081-991ee7f77c46","nome":"Cliente Demonstracao","idade":30,"valorSolicitado":400.00,"parcelas":1,"politica":"CONSERVADORA","status":"RECUSADA","criadaEm":"2026-11-23T12:01:53.069542Z","ultimaAvaliacao":{"id":"ac30f7f4-b4dc-4f8c-a041-ec1ea3b466fd","propostaId":"0b538fe2-66f8-4403-9081-991ee7f77c46","politica":"CONSERVADORA","decisao":"RECUSADA","parcelaEstimada":400.00,"comprometimentoRenda":0.40000000,"limiteComprometimento":0.30000000,"razoes":["Recusada: o valor solicitado ultrapassa o limite de 30% da renda mensal informada.","Parcela estimada de 400.00 em 1 parcela, calculada como valor dividido pelo número de parcelas, sem juros.","Cenário didático do projeto: o percentual não é regra oficial de crédito pessoal nem limite universal de mercado.","Crédito responsável: a Lei nº 14.181/2021 exige avaliação responsável do consumidor, mas não fixa um percentual único para todo empréstimo pessoal.","Fonte de renda RENDA_SIMULADA: valor declarado no cadastro, repetido por uma fonte local simulada; nenhuma consulta externa; renda considerada R$ 1000.00. Tentativas: 1; tempo: 25 ms.","Fonte de histórico HISTORICO_SIMULADO: nenhuma ocorrência negativa no cenário sintético; não houve consulta a birô ou cadastro real. Tentativas: 1; tempo: 35 ms.","Renda e histórico consultados em paralelo; tempo total das fontes: 35 ms."],"avaliadaEm":"2026-11-23T12:01:53.159182Z","tempoProcessamentoMs":35,"chaveIdempotencia":"d98b1d00-a4e6-40f3-a223-a6671ff32198","fontes":{"fonteRenda":"RENDA_SIMULADA","rendaConsiderada":1000.00,"tentativasRenda":1,"tempoRendaMs":25,"rendaRecuperadaAposRetry":false,"fonteHistorico":"HISTORICO_SIMULADO","ocorrenciasNegativasHistorico":0,"tentativasHistorico":1,"tempoHistoricoMs":35,"historicoRecuperadoAposRetry":false,"tempoParaleloMs":35}}}
+
+-- 15. Recusada nao aceita: 409 com motivo --
+{"timestamp":"2026-11-23T12:01:53.204836684Z","status":409,"codigo":"PROPOSTA_NAO_APROVADA","mensagem":"A proposta ainda não está aprovada para aceite.","caminho":"/cliente/propostas/0b538fe2-66f8-4403-9081-991ee7f77c46/aceite","detalhes":["A proposta ainda não está aprovada para aceite."]}
+HTTP 409
+
+-- 16. Isolamento: segunda conta nao ve a proposta da primeira (404) --
+GET proposta alheia: HTTP 404
+[]
+-- 17. Idade 17 bloqueada nas duas rotas, sem persistir --
+{"timestamp":"2026-11-23T12:01:53.528282236Z","status":400,"codigo":"VALIDACAO","mensagem":"Os dados da proposta sao invalidos","caminho":"/cliente/propostas","detalhes":["idade: A idade mínima para cadastrar proposta neste motor é 18 anos completos."]}
+HTTP 400
+POST /propostas (analista) com idade 17: HTTP 400
+
+== Fim da validacao ==
